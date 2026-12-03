@@ -1,0 +1,104 @@
+{
+  "info": {
+    "_postman_id": "e166d66f-30dc-4cad-b3bc-8d29b71eb938",
+    "name": "Pruebas ultrasist reqandres",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60704552",
+    "_collection_link": "https://go.postman.co/collection/60704552-e166d66f-30dc-4cad-b3bc-8d29b71eb938?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "validar usuarios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Valida que el código sea 200",
+              "pm.test(\"Status es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Valida al menos un campo del JSON",
+              "pm.test(\"si funciono\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data[4]).to.have.property(\"email\");",
+              "    pm.expect(jsonData.data[4].email).to.include(\"morris\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://reqres.in/api/users",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "crea usuarios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status es 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Trae el nombre creado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.eql(\"Eduardo\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres-free-v1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Eduardo\",\r\n  \"job\": \"QA en Ultrasist\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
