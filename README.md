@@ -8,3 +8,8 @@ Proyecto de práctica para puesto de QA en Ultrasist.
 - Colección de Postman con pruebas de los endpoints de ReqRes
 - Pruebas de GET Y POST
 - Validación de Status Code, tiempo de respuesta y estructura del JSON
+
+## ¿Como ejecutar?
+
+- descargar la colección e ir a postman 
+- 
