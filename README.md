@@ -15,7 +15,7 @@ Proyecto de práctica para puesto de QA en Ultrasist.
    Descarga el archivo "Pruebas ultrasist reqandres.postman_collection.json" de este repositorio
 
 -  Importar en Postman:
-   Abre Postman > "Import" > "Upload Files" > selecciona el archivo Json descargado .
+   Abre Postman > "Import" > "Upload Files" > selecciona el archivo Json descargado
 
 -  Ejecutar una prueba individual:
    Abre la colección > abre el request GET o POST > da clic en "Send" y verifica que los Tests pasen en la pestaña "Test Results"
